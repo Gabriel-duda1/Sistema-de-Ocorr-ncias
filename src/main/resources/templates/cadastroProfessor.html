@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro Professor</title>
+    <link rel="stylesheet" th:href="@{/css/cadastroProfessor.css}">
+</head>
+<body>
+
+    <div class="card-professor">
+        <h2>Cadastro de Professor</h2>
+
+        <form th:action="@{/cadastro/professor}" method="post">
+
+            <div class="input-group">
+                <label>Código de Identificação</label>
+                <input type="text" name="codigo" placeholder="Ex: PROF-123" required>
+            </div>
+
+            <div class="input-group">
+                <label>Nome Completo</label>
+                <input type="text" name="nome" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="input-group">
+                <label>Departamento / Curso</label>
+                <input type="text" name="curso" placeholder="Ex: Ciências Exatas">
+            </div>
+
+            <div class="input-group">
+                <label>Matéria Lecionada</label>
+                <input type="text" name="materiaLecionada" placeholder="Ex: Cálculo I" required>
+            </div>
+
+            <button type="submit" class="btn-cadastrar">Finalizar Cadastro</button>
+
+            <a href="/login" class="link-retorno">Voltar para o Login</a>
+        </form>
+    </div>
+
+</body>
+</html>

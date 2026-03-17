@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Estudantes</title>
+    <link rel="stylesheet" th:href="@{/css/listaEstudante.css}">
+</head>
+<body>
+
+    <h1>Estudantes Cadastrados</h1>
+
+    <div class="grid-container">
+        <div th:each="e : ${estudantes}" class="estudante-card">
+            
+            <a class="estudante-link" 
+               th:href="@{/perfil/estudante/{id}(id=${e.matricula})}"
+               th:text="${e.nome}">
+               Nome do Estudante
+            </a>
+
+            <span class="badge" th:text="${e.matricula}">0000</span>
+            
+        </div>
+    </div>
+
+    <a href="/feed" class="btn-voltar">⬅ Voltar para o Feed</a>
+
+</body>
+</html>

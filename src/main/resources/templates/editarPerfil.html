@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Perfil</title>
+    <link rel="stylesheet" th:href="@{/css/editarPerfil.css}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Editar Perfil</h2>
+
+    <form th:action="${usuario instanceof T(com.example.SistemaOcorrencias.model.Professor)} ? '/perfil/editar/professor' : '/perfil/editar/estudante'" method="post">
+        
+        <div th:if="${usuario instanceof T(com.example.SistemaOcorrencias.model.Professor)}">
+            <input type="hidden" name="codigo" th:value="${usuario.codigo}">
+        </div>
+        <div th:if="${usuario instanceof T(com.example.SistemaOcorrencias.model.Estudante)}">
+            <input type="hidden" name="matricula" th:value="${usuario.matricula}">
+        </div>
+
+        <label>Nome:</label>
+        <input type="text" name="nome" th:value="${usuario.nome}" required>
+
+        <div th:if="${usuario instanceof T(com.example.SistemaOcorrencias.model.Professor)}">
+            <label>Matéria:</label>
+            <input type="text" name="materiaLecionada" th:value="${usuario.materiaLecionada}">
+        </div>
+
+        <div th:if="${usuario instanceof T(com.example.SistemaOcorrencias.model.Estudante)}">
+            <label>Curso:</label>
+            <input type="text" name="curso" th:value="${usuario.curso}">
+        </div>
+
+        <button type="submit">SALVAR ALTERAÇÕES</button>
+        <a href="/perfil" style="display:block; text-align:center; margin-top:15px; color:#666; text-decoration:none;">Cancelar</a>
+    </form>
+</div>
+
+</body>
+</html>

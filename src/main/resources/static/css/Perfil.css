@@ -1,0 +1,122 @@
+  body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 12px solid #80ec65;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        hr {
+            border: 0;
+            border-top: 2px solid #80ec65;
+            width: 50px;
+            margin: 20px auto 30px auto;
+        }
+
+        /* Grupos de Informação */
+        .info-group {
+            background-color: #fafafa;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #777;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .info-valor {
+            color: #222;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .tipo-badge {
+            background-color: #333;
+            color: #80ec65;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .acoes {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-editar {
+            background-color: #80ec65;
+            color: #000;
+            text-decoration: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-editar:hover {
+            background-color: #80ec65;
+            transform: translateY(-2px);
+        }
+
+        .btn-voltar {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px;
+            transition: color 0.2s;
+        }
+
+        .btn-voltar:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background-color: #eee;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 40px;
+            color: #ccc;
+            border: 3px solid #80ec65;
+        }

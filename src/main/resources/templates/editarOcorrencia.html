@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Ocorrência</title>
+    <link rel="stylesheet" th:href="@{/css/editarOcorrencia.css}">
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Editar Ocorrência</h2>
+
+    <form th:action="@{/ocorrencias/editar}" method="post">
+        
+        <input type="hidden" name="id" th:value="${ocorrencia.id}">
+
+        <label>Data:</label>
+        <input type="date" name="data" th:value="${ocorrencia.data}" required>
+
+        <label>Local:</label>
+        <input type="text" name="local" th:value="${ocorrencia.local}" required>
+
+        <label>Descrição:</label>
+        <input type="text" name="descricao" th:value="${ocorrencia.descricao}" required>
+
+        <label>Informação Adicional:</label>
+        <input type="text" name="infoAdicional" th:value="${ocorrencia.infoAdicional}">
+
+        <label>Estudante:</label>
+        <select name="estudante.matricula">
+            <option th:each="e : ${estudantes}" 
+                    th:value="${e.matricula}" 
+                    th:text="${e.nome}"
+                    th:selected="${e.matricula == ocorrencia.estudante.matricula}">
+            </option>
+        </select>
+
+        <button type="submit">ATUALIZAR OCORRÊNCIA</button>
+        <a href="/feed" style="display:block; text-align:center; margin-top:15px; color:#666; text-decoration:none;">Voltar</a>
+    </form>
+</div>
+
+</body>
+</html>

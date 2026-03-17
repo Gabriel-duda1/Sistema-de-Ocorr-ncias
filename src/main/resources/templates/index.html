@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Sistema de Ocorrências</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+
+</head>
+<body>
+
+    <div class="login-card">
+        <h1>Sistema de Ocorrencias</h1>
+        <h2>LOGIN</h2>
+
+        <form action="/login" method="post">
+
+            <div class="form-group">
+                <label>Código ou Matrícula</label>
+                <input type="text" name="login" placeholder="Digite seu acesso" required>
+            </div>
+
+            <div class="form-group">
+                <label>Tipo de usuário</label>
+                <select name="tipo">
+                    <option value="professor">👨‍🏫 Professor</option>
+                    <option value="estudante">🎓 Estudante</option>
+                </select>
+            </div>
+
+            <button type="submit">ENTRAR</button>
+
+        </form>
+
+        <div class="cadastro-container">
+            <h3>Ainda não tem conta?</h3>
+            <a href="/cadastro/professor" class="btn-cadastro">Sou Professor</a>
+            <a href="/cadastro/estudante" class="btn-cadastro">Sou Estudante</a>
+        </div>
+    </div>
+
+</body>
+</html>

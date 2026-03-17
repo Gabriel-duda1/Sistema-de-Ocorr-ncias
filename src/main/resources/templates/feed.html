@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Feed de Ocorrências</title>
+    <link rel="stylesheet" th:href="@{/css/feed.css}">
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Ocorrências</h1>
+</header>
+
+<nav>
+    <a href="/ocorrencias/nova">Nova Ocorrência</a>
+    <a href="/usuarios/professores">Professores</a>
+    <a href="/usuarios/estudantes">Estudantes</a>
+    <a href="/perfil">Meu Perfil</a>
+    <a href="/" class="logout">Sair</a>
+    <div class="filtros">
+    <a th:href="@{/feed(tipo='prof')}">Ver Ocorrências de Professores</a>
+    <a th:href="@{/feed(tipo='aluno')}">Ver Ocorrências de Alunos</a>
+    <a th:href="@{/feed}">Ver Todas</a>
+</div>
+</nav>
+
+<div class="container">
+    <h2>Ocorrências Registradas</h2>
+
+    <div th:each="oc : ${ocorrencias}" class="card">
+        <p><b>Data:</b> <span th:text="${oc.data}"></span></p>
+        <p><b>Local:</b> <span th:text="${oc.local}"></span></p>
+        <p><b>Descrição:</b> <span th:text="${oc.descricao}"></span></p>
+        
+        <p><b>Professor:</b> <span th:text="${oc.professor?.nome ?: 'N/A'}"></span></p>
+        <p><b>Estudante:</b> <span th:text="${oc.estudante?.nome ?: 'N/A'}"></span></p>
+
+        <div class="acoes-card">
+            
+            <th:block th:if="${oc.professor != null and usuarioLogado?.codigo == oc.professor.codigo}">
+                <a th:href="@{/ocorrencias/editar/{id}(id=${oc.id})}" class="btn-edit">Editar</a>
+                <a th:href="@{/ocorrencias/excluir/{id}(id=${oc.id})}" class="btn-delete" 
+                   onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+            </th:block>
+
+            <th:block th:if="${oc.estudante != null and usuarioLogado?.matricula == oc.estudante.matricula}">
+                <a th:href="@{/ocorrencias/editar/{id}(id=${oc.id})}" class="btn-edit">Editar</a>
+                <a th:href="@{/ocorrencias/excluir/{id}(id=${oc.id})}" class="btn-delete" 
+                   onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+            </th:block>
+            
+        </div>
+    </div>
+</div>
+</body>
+</html>

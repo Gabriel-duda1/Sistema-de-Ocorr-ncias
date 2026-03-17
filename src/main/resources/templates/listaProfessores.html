@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Professores</title>
+    <link rel="stylesheet" th:href="@{/css/listaProfessores.css}">
+</head>
+<body>
+
+    <h1>Corpo Docente</h1>
+
+    <div class="grid-container">
+        <div th:each="p : ${professores}" class="professor-card">
+            
+            <a class="professor-link" 
+               th:href="@{/perfil/professor/{id}(id=${p.codigo})}"
+               th:text="${p.nome}">
+               Nome do Professor
+            </a>
+
+            <span class="badge-codigo" th:text="${p.codigo}">COD-00</span>
+            
+        </div>
+    </div>
+
+    <a href="/feed" class="btn-voltar">⬅ Voltar ao Painel Principal</a>
+
+</body>
+</html>

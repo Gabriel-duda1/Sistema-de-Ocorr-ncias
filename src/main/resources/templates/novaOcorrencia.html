@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Ocorrência</title>
+    <link rel="stylesheet" th:href="@{/css/novaOcorrencia.css}">
+</head>
+<body>
+
+    <div class="card-ocorrencia">
+        <h1>Registrar Ocorrência</h1>
+        <hr>
+
+        <form th:action="@{/ocorrencias}" method="post">
+
+            <div class="form-group">
+                <label>Data do Evento</label>
+                <input type="date" name="data" required>
+            </div>
+
+            <div class="form-group">
+                <label>Localização (Bloco/Sala)</label>
+                <input type="text" name="local" placeholder="Ex: Laboratório de Informática" required>
+            </div>
+
+            <div class="form-group">
+                <label>Descrição Detalhada</label>
+                <input type="text" name="descricao" placeholder="O que aconteceu?" required>
+            </div>
+
+            <div class="form-group">
+                <label>Informações Adicionais</label>
+                <input type="text" name="infoAdicional" placeholder="Algum detalhe extra?">
+            </div>
+
+            <div th:if="${estudantes != null}" class="form-group">
+                <label>Estudante Envolvido</label>
+                <select name="estudante.matricula" required>
+                    <option value="" disabled selected>Selecione um aluno...</option>
+                    <option th:each="e : ${estudantes}"
+                            th:value="${e.matricula}"
+                            th:text="${e.nome}">
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-salvar">Confirmar Registro</button>
+            
+            <a th:href="@{/feed}" class="btn-cancelar">Cancelar e Voltar</a>
+
+        </form>
+    </div>
+
+</body>
+</html>
